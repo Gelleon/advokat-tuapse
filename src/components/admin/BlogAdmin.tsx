@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { usePosts, Post } from '../../store/usePosts';
 import { Trash2, Edit2, X, Image as ImageIcon, Calendar, Sparkles, Loader2, Send } from 'lucide-react';
-import { API_URL, BASE_URL } from '../../config';
+import { API_URL, uploadUrl } from '../../config';
 import { apiFetch } from '../../utils/api';
 import { PRACTICE_AREA_OPTIONS } from '../../data/practiceAreas';
 import { getVisibleTags, isHiddenTag } from '../blog/blogHelpers';
@@ -317,7 +317,7 @@ const handleRegenerateImage = async () => {
   };
 
   const coverPreviewSrc = existingThumbnailUrl
-    ? `${BASE_URL}${existingThumbnailUrl}${existingThumbnailUrl.includes('?') ? '&' : '?'}v=${previewNonce}`
+    ? `${uploadUrl(existingThumbnailUrl)}&p=${previewNonce}`
     : '';
 
   const buildFormPayload = (status: 'DRAFT' | 'PUBLISHED') => {
@@ -704,7 +704,7 @@ const handleRegenerateImage = async () => {
                 <div className="w-16 h-16 rounded-lg overflow-hidden bg-slate-200 flex-shrink-0 border border-slate-200">
                   {p.thumbnailUrl ? (
                     <img
-                      src={`${BASE_URL}${p.thumbnailUrl}`}
+                      src={uploadUrl(p.thumbnailUrl)}
                       alt=""
                       className="w-full h-full object-cover"
                     />

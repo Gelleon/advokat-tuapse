@@ -6,7 +6,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { ArrowLeft } from 'lucide-react';
 import { Post } from '../store/usePosts';
-import { API_URL, BASE_URL, absoluteUrl, SITE_NAME } from '../config';
+import { API_URL, absoluteUrl, SITE_NAME, uploadUrl } from '../config';
 import VcPostCard from '../components/blog/VcPostCard';
 import { getTopicLabel, getVisibleTags, extractOfficialSource, stripArticleSourceBlock } from '../components/blog/blogHelpers';
 
@@ -182,7 +182,7 @@ const BlogPost = () => {
             {post.thumbnailUrl && (
               <figure className="mb-12 overflow-hidden rounded-xl">
                 <img
-                  src={`${BASE_URL}${post.thumbnailUrl}`}
+                  src={uploadUrl(post.thumbnailUrl)}
                   alt={post.title}
                   className="w-full h-auto block"
                   itemProp="image"

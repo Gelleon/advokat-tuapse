@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Post } from '../../store/usePosts';
-import { BASE_URL } from '../../config';
+import { uploadUrl } from '../../config';
 import { formatBlogDate, getAuthorInitials, getTopicLabel } from './blogHelpers';
 
 interface VcPostCardProps {
@@ -43,7 +43,7 @@ const VcPostCard = ({ post, compact = false }: VcPostCardProps) => {
       <div className={`vc-card__media ${compact ? 'vc-card__media--compact' : ''}`}>
         {post.thumbnailUrl ? (
           <img
-            src={`${BASE_URL}${post.thumbnailUrl}`}
+            src={uploadUrl(post.thumbnailUrl)}
             alt=""
             loading="lazy"
           />
